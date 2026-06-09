@@ -1,0 +1,60 @@
+{% extends '_base.html' %}
+
+{% block content %}
+<header class="py-5 text-black hero">
+    <div class="container py-lg-5">
+        <div class="row align-items-center">
+            <div class="col-lg-7">
+                <h1>Welcome to Game progress</h1>
+                <p>Here you can save and publish the progress of your game in development</p>
+            </div>
+        </div>
+    </div>
+</header>
+
+<section>
+    <div class="container">
+        <div class="row g-4">
+            {% for game in games[:3] %}
+            <div class="col-12 col-md-6 col-lg-4">
+                <div class="card h-100 shadow-sm">
+
+                    <img src="{{ url_for('static', filename='img/uploads/' ~ game.obrazok) }}"
+                        class="card-img-top object-fit-cover" style="height: 200px;" alt="{{ game.nazov }}">
+
+                    <div class="card-body d-flex flex-column">
+                        <h5 class="card-title">{{ game.name }}</h5>
+                        <h6>By: {{ game.auth }}</h6>
+
+                        {% if game.description %}
+                        <p class="card-text text-muted small">{{ game.description }}</p>
+                        {% endif %}
+
+                        <div>
+                            <a class="btn btn-dark btn-sm me-2" href="{{ url_for('zobraz_hru', hra_id=game.id) }}">Show
+                                more</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+
+            {% for _ in range(3 - games|length) %}
+            <div class="col-12 col-md-6 col-lg-4">
+                <div class="card h-100 shadow-sm border border-secondary">
+                    <div class="card-body h-100 d-flex flex-column justify-content-center align-items-center text-center">
+                        <h5 class="card-title">Share your next devlog</h5>
+                        <p class="card-text text-muted small">Fill the board with progress updates and keep your game moving.</p>
+                        {% if current_user.is_authenticated %}
+                        <a href="{{ url_for('pridaj_hru') }}" class="btn btn-outline-dark btn-sm">Add devlog</a>
+                        {% else %}
+                        <a href="{{ url_for('register') }}" class="btn btn-outline-dark btn-sm">Register to add</a>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+{% endblock %}

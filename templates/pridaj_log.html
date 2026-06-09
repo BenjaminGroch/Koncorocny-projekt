@@ -1,0 +1,37 @@
+{% extends '_base.html' %}
+
+{% block content %}
+<section class="py-5 bg-light">
+    <div class="container">
+        <h2 class="text-center mb-4 fw-bold">Add a new log</h2>
+
+        <form method="POST" enctype="multipart/form-data"
+              class="mx-auto shadow p-4 bg-white rounded-4"
+              style="max-width: 650px;">
+            {{ form.hidden_tag() }}
+
+            <div class="mb-3">
+                {{ form.log_name.label(class="form-label") }}
+                {{ form.log_name(class="form-control", placeholder="Napr. idk") }}
+                {% for error in form.log_name.errors %}
+                <div class="text-danger small">{{ error }}</div>
+                {% endfor %}
+            </div>
+
+            <div class="mb-3">
+                {{ form.log_text.label(class="form-label") }}
+                {{ form.log_text(class="form-control", placeholder="Napr. idk") }}
+            </div>
+
+            <div class="mb-4">
+                {{ form.obrazok.label(class="form-label fw-semibold") }}
+                {{ form.obrazok(class="form-control") }}
+            </div>
+
+            <div class="text-center">
+                {{ form.submit(class="btn btn-yellow btn-lg px-5 fw-semibold") }}
+            </div>
+        </form>
+    </div>
+</section>
+{% endblock %}

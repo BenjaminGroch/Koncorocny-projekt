@@ -1,0 +1,46 @@
+<nav class="navbar navbar-expand-lg navbar-light bg-white shadow-sm sticky-top">
+    <div class="container">
+        <a class="navbar-brand d-flex align-items-center" href="{{ url_for('home_page') }}">
+            | <b class="ms-2">Game progress
+        </a>
+
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMain"
+            aria-controls="navMain" aria-expanded="false" aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="navbarNav">
+            <ul class="navbar-nav ms-auto">
+                <li class="nav-item">
+                    <a class="nav-link active" aria-current="page" href="{{ url_for('home_page') }}">Domov</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="{{ url_for('games') }}">Games</a>
+                </li>
+                
+                {% if current_user.is_authenticated %}
+                <li class="nav-item dropdown ms-2">
+                    <a class="btn btn-dark dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown"
+                        aria-expanded="false">
+                        Môj účet
+                    </a>
+                    <ul class="dropdown-menu dropdown-menu-end">
+                        <li><a class="dropdown-item" href="{{ url_for('pridaj_hru') }}">Pridaj hru</a></li>
+                        <li>
+                            <hr class="dropdown-divider">
+                        </li>
+                        <li><a class="dropdown-item text-danger" href="{{ url_for('logout') }}">Odhlásiť sa</a></li>
+                    </ul>
+                </li>
+                {% else %}
+                <li class="nav-item ms-2">
+                    <a class="btn btn-outline-dark" href="{{ url_for('login') }}">Prihlásiť sa</a>
+                </li>
+                <li class="nav-item ms-2">
+                    <a class="btn btn-outline-dark" href="{{ url_for('register') }}">Registrovať sa</a>
+                </li>
+                {% endif %}
+            </ul>
+        </div>
+    </div>
+</nav>

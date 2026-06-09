@@ -1,0 +1,72 @@
+{% extends "_base.html" %}
+
+{% block title %} {{ hra.nazov }} | GameProgress {% endblock %}
+
+{% block content %}
+
+<section class="container my-5">
+
+    <div class="card border-0 shadow-sm position-relative">
+
+        <div class="row g-0 align-items-center">
+
+            <!-- Obrázok -->
+            <div class="col-md-6 p-4 text-center">
+                <img src="{{ url_for('static', filename='img/uploads/' ~ hra.obrazok) }}"
+                    class="card-img-top object-fit-cover" style="height: 300px;" alt="{{ hra.nazov }}">
+            </div>
+
+            <!-- Informácie -->
+            <div class="col-md-6">
+                <div class="card-body p-4 p-lg-5">
+
+                    <h1 class="card-title mb-3">{{ hra.name }}</h1>
+
+                    <p class="card-text text-muted mb-4">
+                        {{ hra.description }}
+                    </p>
+
+                    <a class="btn btn-outline-dark btn-sm me-2" href="{{ url_for('games') }}">Back to games</a>
+
+                    {% if current_user.is_authenticated and current_user.username == hra.auth %}
+                    <a class="btn btn-outline-dark btn-sm me-2" href="{{ url_for('pridaj_log', hra_id=hra.id) }}">Add
+                        log</a>
+
+                    <a class="btn btn-outline-danger btn-sm me-2"
+                        href="{{ url_for('delete_game', hra_id=hra.id) }}">Delete Game</a>
+                    {% endif %}
+
+                </div>
+            </div>
+
+            {% for log in logs %}
+            <hr>
+
+            <div class="row g-0 align-items-center">
+                <div class="col-md-6 p-4 text-center">
+                    <img src="{{ url_for('static', filename='img/uploads/' ~ log.obrazok) }}"
+                        class="card-img-top object-fit-cover" style="height: 300px;" alt="{{ log.nazov }}">
+                </div>
+
+                <div class="col-md-6">
+                    <div class="card-body p-4 p-lg-5">
+
+                        <h1 class="card-title mb-3">{{ log.log_name }}</h1>
+
+                        <p class="card-text text-muted mb-4">
+                            {{ log.log_text }}
+                        </p>
+
+                        {% if current_user.is_authenticated and current_user.username == hra.auth %}
+                        <a class="btn btn-outline-danger btn-sm me-2"
+                            href="{{ url_for('delete_log', log_id=log.id) }}">Delete Log</a>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+
+            {% endfor %}
+
+</section>
+
+{% endblock %}

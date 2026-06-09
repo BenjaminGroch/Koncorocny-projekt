@@ -1,0 +1,54 @@
+{% extends '_base.html' %}
+
+{% block title %} Games | GameProgress {% endblock %}
+
+{% block content %}
+
+<div class="container my-5">
+    <h2 class="h4 mb-4">Our games</h2>
+
+    <div class="row g-4">
+        {% if games %}
+        {% for game in games %}
+        <div class="col-12 col-md-6 col-lg-4">
+            <div class="card h-100 shadow-sm">
+
+                <img src="{{ url_for('static', filename='img/uploads/' ~ game.obrazok) }}"
+                    class="card-img-top object-fit-cover" style="height: 220px;" alt="{{ game.nazov }}">
+
+                <div class="card-body d-flex flex-column">
+                    <h5 class="card-title">{{ game.name }}</h5>
+                    <h6>By: {{ game.auth }}</h6>
+
+                    {% if game.description %}
+                    <p class="card-text text-muted small">{{ game.description }}</p>
+                    {% endif %}
+
+                    <div>
+                        <a class="btn btn-dark btn-sm me-2" href="{{ url_for('zobraz_hru', hra_id=game.id) }}">Show
+                            more</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+
+        {% else %}
+            <div class="card text-center">
+                <div class="card-body">
+                    <h5 class="card-title">Looks like there are no devlogs</h5>
+                    {% if current_user.is_authenticated %}
+                    <p class="card-text">Add a game to fill up this place</p>
+                    <a href="{{ url_for('pridaj_hru') }}" class="btn btn-dark">Add game</a>
+                    {% else %}
+                    <p class="card-text">Register and add a game to fill up this place</p>
+                    <a href="{{ url_for('register') }}" class="btn btn-dark">Register</a>
+                    {% endif %}
+                </div>
+            </div>
+
+        {% endif %}
+    </div>
+</div>
+
+{% endblock %}
